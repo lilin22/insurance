@@ -1,0 +1,51 @@
+{
+  "name": "insurance-e2e-tests",
+  "version": "1.0.0",
+  "description": "End-to-end testing framework for Insurance enterprise application using Playwright and TypeScript",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright test --reporter=html",
+    "test:ci": "playwright test --reporter=line",
+    "test:visual": "playwright test --grep @visual",
+    "test:api": "playwright test --grep @api",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:allure": "playwright test --reporter=line,allure-playwright",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:serve": "allure serve allure-results",
+    "allure:open": "allure open allure-report",
+    "test:allure:full": "npm run test:allure && npm run allure:generate",
+    "playwright:install": "playwright install",
+    "playwright:codegen": "playwright codegen",
+    "playwright:show-report": "playwright show-report",
+    "lint": "eslint tests/**/*.ts",
+    "lint:fix": "eslint tests/**/*.ts --fix",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "allure-commandline": "^2.24.0",
+    "allure-playwright": "^2.9.2",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "e2e",
+    "testing",
+    "react",
+    "antd",
+    "enterprise"
+  ]
+}
