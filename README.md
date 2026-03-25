@@ -6,47 +6,77 @@
 
 这是一个专为保险行业企业级 React+Antd 应用设计的端到端自动化测试框架。框架采用现代化的测试工具和最佳实践，提供完整的测试解决方案。
 
+### 🏗️ 架构设计理念
+
+经过深度优化，框架采用了**五层分离架构**，将页面对象封装、测试数据、用例组装和公共方法进行了清晰的分离：
+
+1. **配置管理层** - 统一管理环境配置和用户凭证
+2. **数据管理层** - 动态数据生成和静态数据管理  
+3. **工作流程层** - 业务场景的可复用组装
+4. **页面对象层** - 高度封装的页面元素操作
+5. **工具层** - 通用的功能支持和增强基类
+
+这种设计显著提高了代码的**可维护性、可复用性和可测试性**，为企业级项目提供了可持续的测试解决方案。
+
 ### 核心特性
 
+#### 🏗️ 架构特性（优化后）
+- ✅ **分层架构设计** - 配置/数据/工作流程/页面/工具五层分离
+- ✅ **配置驱动测试** - 统一的环境配置和用户凭证管理
+- ✅ **数据驱动测试** - 动态数据工厂和静态数据管理
+- ✅ **工作流程封装** - 业务场景的可复用组装
+- ✅ **页面对象优化** - 高度封装的页面元素操作
+
+#### 🔧 技术特性
 - ✅ **TypeScript 支持** - 完整的类型安全测试开发
 - ✅ **Playwright 集成** - 现代化的浏览器自动化
 - ✅ **Allure 报告** - 专业的测试报告和可视化分析
 - ✅ **多级日志记录** - DEBUG/INFO/WARNING/ERROR 四级日志系统
+
+#### 🚀 企业级特性
 - ✅ **企业级架构** - 支持复杂的业务场景和角色权限
-- ✅ **页面对象模型** - 可维护的测试代码结构
-- ✅ **多环境配置** - 支持本地、CI/CD 环境
+- ✅ **多环境配置** - 支持本地/预发/生产环境
 - ✅ **可视化测试** - 截图对比和视觉回归测试
 - ✅ **并行执行** - 高效的测试执行策略
+- ✅ **高度可扩展** - 插件式架构，易于扩展新业务领域
 
-## 📁 项目结构
+## 📁 项目结构（优化后分层架构）
 
 ```
 insurance-e2e-tests/
 ├── tests/
-│   ├── pages/                 # 页面对象模型
-│   │   ├── base-page.ts       # 基础页面类
+│   ├── config/                # 🎯 配置管理层
+│   │   └── test-config.ts     # 测试配置管理（环境、超时、用户凭证）
+│   ├── data/                  # 📊 数据管理层
+│   │   └── test-data.ts       # 测试数据工厂和静态数据管理
+│   ├── workflows/             # 🔄 工作流程层（用例组装）
+│   │   ├── auth-workflows.ts  # 认证相关业务流程
+│   │   └── policy-workflows.ts # 保单管理业务流程
+│   ├── pages/                 # 🏠 页面对象层
+│   │   ├── base-page.ts       # 基础页面类（抽象）
 │   │   ├── login-page.ts      # 登录页面
 │   │   ├── dashboard-page.ts  # 仪表板页面
 │   │   └── policy-page.ts     # 保单管理页面
-│   ├── utils/                 # 工具类
-│   │   ├── test-helpers.ts    # 测试辅助函数
-│   │   ├── auth-helper.ts     # 认证辅助类
-│   │   ├── logger.ts          # 日志记录系统
-│   │   └── base-test.ts       # 测试基类
-│   ├── examples/              # 示例测试用例
-│   │   ├── login.spec.ts      # 登录测试示例
-│   │   ├── policy-management.spec.ts # 保单管理测试
-│   │   └── allure-logging.spec.ts    # Allure日志示例
-│   └── fixtures/              # 测试数据
-├── allure-results/            # Allure 测试结果
+│   ├── utils/                 # 🛠️ 工具层
+│   │   ├── logger.ts          # 多级日志记录系统
+│   │   ├── element-utils.ts   # 增强的元素操作工具
+│   │   ├── base-test.ts       # 基础测试类
+│   │   └── enhanced-base-test.ts # 增强测试基类（推荐使用）
+│   └── examples/              # 📋 示例测试用例
+│       ├── login.spec.ts      # 登录测试示例
+│       ├── policy-management.spec.ts # 保单管理测试
+│       ├── allure-logging.spec.ts    # Allure日志示例
+│       └── enhanced-policy-test.spec.ts # 增强架构示例（推荐）
+├── allure-results/            # 📊 Allure 测试结果
 │   └── environment.properties # 环境配置
-├── docs/                      # 文档目录
-│   └── allure-configuration.md # Allure配置指南
-├── logs/                      # 日志文件目录
-├── playwright.config.ts       # Playwright 配置
-├── tsconfig.json             # TypeScript 配置
-├── package.json              # 项目依赖
-└── README.md                 # 项目文档
+├── docs/                      # 📚 文档目录
+│   ├── allure-configuration.md # Allure配置指南
+│   └── architecture-overview.md # 架构设计文档
+├── logs/                      # 📝 日志文件目录
+├── playwright.config.ts       # ⚙️ Playwright 配置
+├── tsconfig.json             # 🔧 TypeScript 配置
+├── package.json              # 📦 项目依赖
+└── README.md                 # 📖 项目文档
 ```
 
 ## 🛠️ 快速开始
@@ -128,52 +158,249 @@ npm run allure:open       # 打开生成的Allure报告
 - 数据一致性检查
 - 性能基准测试
 
-## 🔧 框架使用指南
+## 💡 使用示例（优化后架构）
 
-### 页面对象模型 (Page Object Model)
+### 传统方式 vs 优化后方式对比
 
-框架采用页面对象模式，每个页面对应一个 TypeScript 类：
-
+**传统方式（紧耦合）:**
 ```typescript
-// 示例：登录页面对象
-import { LoginPage } from '../pages/login-page';
-
-test('用户登录测试', async ({ page }) => {
-  const loginPage = new LoginPage(page);
-  await loginPage.navigateToLogin();
-  await loginPage.login('admin@insurance.com', 'password');
-  await loginPage.verifyLoginSuccess();
+// 所有逻辑混合在一起，难以维护和复用
+test('创建保单', async ({ page }) => {
+  // 登录操作
+  await page.fill('[data-testid="username"]', 'admin@test.com');
+  await page.fill('[data-testid="password"]', 'password');
+  await page.click('[data-testid="login-button"]');
+  
+  // 数据生成
+  const policyNumber = `POL-${Date.now()}`;
+  
+  // 创建保单
+  await page.click('[data-testid="create-policy-button"]');
+  await page.fill('[data-testid="policyNumber"]', policyNumber);
+  // ...大量页面操作混合业务逻辑
 });
 ```
 
-### 认证助手 (Auth Helper)
-
-提供多角色登录支持：
-
+**优化后方式（松耦合）:**
 ```typescript
-import { AuthHelper } from '../utils/auth-helper';
+import { describe, it } from './tests/utils/enhanced-base-test';
 
-test('角色权限测试', async ({ page }) => {
-  const authHelper = new AuthHelper(page);
-  
-  // 管理员登录
-  await authHelper.login('admin');
-  
-  // 验证权限
-  await authHelper.verifyUserHasAccess('admin');
+describe('保单管理测试', () => {
+  it('应该成功创建新保单', async ({ 
+    authWorkflows,     // 🎯 工作流程层：认证业务流程
+    policyWorkflows,   // 🎯 工作流程层：保单管理业务流程
+    testDataFactory    // 📊 数据层：测试数据生成
+  }) => {
+    // 1. 登录（工作流程层）
+    await authWorkflows.loginAsAdmin();
+    
+    // 2. 生成测试数据（数据层）
+    const policyData = testDataFactory.generatePolicyData({
+      policyType: 'Auto Insurance',
+      premium: 1500
+    });
+    
+    // 3. 创建保单（工作流程层）
+    const policyNumber = await policyWorkflows.createNewPolicy(policyData);
+    
+    // 4. 验证结果
+    const found = await policyWorkflows.searchPolicy(policyNumber);
+    expect(found).toBeTruthy();
+  });
 });
 ```
 
-### 测试数据管理
+### 数据驱动测试示例
 
 ```typescript
-// 使用 fixtures 管理测试数据
-const testPolicy = {
-  policyNumber: `POL-${Date.now()}`,
-  customerName: '测试客户',
-  policyType: '车险',
-  premium: '1200'
-};
+import { describe, it } from './tests/utils/enhanced-base-test';
+
+// 数据驱动测试用例
+describe('数据驱动保单测试', () => {
+  const testCases = [
+    { name: '车险', type: 'Auto Insurance', premium: 1200 },
+    { name: '家险', type: 'Home Insurance', premium: 2500 },
+    { name: '寿险', type: 'Life Insurance', premium: 5000 }
+  ];
+
+  testCases.forEach(testCase => {
+    it(`应该成功创建${testCase.name}保单`, async ({ 
+      authWorkflows, 
+      policyWorkflows 
+    }) => {
+      await authWorkflows.loginAsAdmin();
+      
+      const policyData = {
+        policyType: testCase.type,
+        premium: testCase.premium
+      };
+      
+      const policyNumber = await policyWorkflows.createNewPolicy(policyData);
+      const found = await policyWorkflows.searchPolicy(policyNumber);
+      
+      expect(found).toBeTruthy();
+    });
+  });
+});
+```
+
+### 批量操作示例
+
+```typescript
+import { describe, it } from './tests/utils/enhanced-base-test';
+
+describe('批量保单操作测试', () => {
+  it('应该支持批量保单操作', async ({ 
+    policyWorkflows, 
+    testDataFactory 
+  }) => {
+    const operations = [
+      {
+        type: 'create' as const,
+        data: testDataFactory.generatePolicyData({ policyType: 'Home Insurance' })
+      },
+      {
+        type: 'create' as const, 
+        data: testDataFactory.generatePolicyData({ policyType: 'Life Insurance' })
+      }
+    ];
+
+    const results = await policyWorkflows.performBulkOperations(operations);
+    
+    expect(results.length).toBe(operations.length);
+    expect(results.every(result => result.includes('成功'))).toBeTruthy();
+  });
+});
+```
+
+## 🔧 框架使用指南（优化后架构）
+
+### 🎯 推荐使用方式：增强测试基类
+
+**强烈推荐使用新的增强测试基类**，它集成了所有优化后的组件：
+
+```typescript
+// 使用增强测试基类（推荐）
+import { describe, it } from '../utils/enhanced-base-test';
+
+describe('保单管理测试', () => {
+  it('应该成功创建新保单', async ({ 
+    authWorkflows,     // 认证工作流程
+    policyWorkflows,   // 保单管理工作流程
+    testDataFactory,   // 测试数据工厂
+    elementUtils,      // 元素操作工具
+    logger,           // 日志记录器
+    config            // 配置管理器
+  }) => {
+    // 所有组件自动注入，开箱即用
+    await authWorkflows.loginAsAdmin();
+    
+    const policyData = testDataFactory.generatePolicyData();
+    const policyNumber = await policyWorkflows.createNewPolicy(policyData);
+    
+    logger.info('保单创建测试完成', { policyNumber });
+  });
+});
+```
+
+### 🏗️ 分层架构使用指南
+
+#### 1. 配置管理层 (config/)
+
+```typescript
+import { TestConfigManager } from '../config/test-config';
+
+// 获取配置实例
+const config = TestConfigManager.getInstance();
+
+// 使用配置
+const baseUrl = config.getConfig().baseUrl;
+const adminCredentials = config.getUserCredentials('admin');
+const timeout = config.getTimeout('medium');
+
+// 动态更新配置
+config.updateConfig({ logLevel: 'debug' });
+```
+
+#### 2. 数据管理层 (data/)
+
+```typescript
+import { TestDataFactory, StaticTestData } from '../data/test-data';
+
+// 动态生成测试数据
+const dynamicPolicy = TestDataFactory.generatePolicyData({
+  policyType: 'Auto Insurance',
+  premium: 1500
+});
+
+// 使用静态测试数据
+const staticPolicy = StaticTestData.VALID_POLICIES[0];
+
+// 批量生成数据
+const batchPolicies = TestDataFactory.generateBatchData(
+  () => TestDataFactory.generatePolicyData(), 
+  10
+);
+
+// 数据验证
+const isValid = DataValidator.isValidPolicyData(dynamicPolicy);
+```
+
+#### 3. 工作流程层 (workflows/)
+
+```typescript
+import { AuthWorkflows, PolicyWorkflows } from '../workflows';
+
+// 认证工作流程
+await authWorkflows.loginAsAdmin();
+await authWorkflows.verifyUserPermissions('admin');
+await authWorkflows.switchUser('admin', 'agent');
+
+// 保单管理工作流程
+const policyNumber = await policyWorkflows.createNewPolicy(policyData);
+await policyWorkflows.editPolicy(policyNumber, { premium: 2000 });
+await policyWorkflows.deletePolicy(policyNumber);
+
+// 批量操作
+const results = await policyWorkflows.performBulkOperations(operations);
+```
+
+#### 4. 页面对象层 (pages/)
+
+```typescript
+import { LoginPage, DashboardPage, PolicyPage } from '../pages';
+
+// 页面对象使用（在工作流程层内部使用）
+const loginPage = new LoginPage(page);
+await loginPage.navigateToLogin();
+await loginPage.login('username', 'password');
+
+// 推荐：通过工作流程层间接使用页面对象
+```
+
+#### 5. 工具层 (utils/)
+
+```typescript
+import { ElementUtils, Logger } from '../utils';
+
+// 元素操作工具
+await elementUtils.waitForElement('#submit-button');
+await elementUtils.clickElement('#submit-button', '点击提交按钮');
+await elementUtils.fillInput('#username', 'testuser');
+await elementUtils.verifyText('.success-message', '操作成功');
+
+// 日志记录
+logger.debug('详细调试信息', { element: 'button#submit' });
+logger.info('一般信息', { user: 'admin', action: 'login' });
+logger.warning('警告信息', { issue: 'slow loading' });
+logger.error('错误信息', { error: 'Element not found' });
+
+// 步骤记录
+await logger.step('用户登录流程', async () => {
+  logger.info('开始登录');
+  // 执行登录操作
+  logger.info('登录完成');
+});
 ```
 
 ## ⚙️ 配置说明
